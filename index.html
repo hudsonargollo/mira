@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIRA — Mapa de resistencia de malezas · Santa Cruz, Bolivia</title>
+<meta name="description" content="Mapa interactivo de resistencia de malezas en municipios de Santa Cruz, Bolivia. Motor three.js de MIRA, iniciativa promovida por MAINTER.">
+<link rel="stylesheet" href="./src/mira-map.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #0b1312; }
+  #mira { height: 100%; }
+  .mira-error {
+    color: #f0b9b5; background: #2a1413; border: 1px solid #6b2b27; border-radius: 10px;
+    padding: 14px 16px; margin: 24px; font: 13px/1.5 "Helvetica Neue", Arial, sans-serif;
+  }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="mira"></div>
+<script type="module">
+  import { createMiraMap } from './src/mira-map.js';
+
+  const map = createMiraMap(document.getElementById('mira'), { base: './' });
+  window.MIRA_MAP = map;
+
+  map.ready.catch((err) => {
+    document.getElementById('mira').innerHTML =
+      '<div class="mira-error"><b>No se pudo cargar el mapa.</b><br>' +
+      (err && err.message ? String(err.message) : String(err)) +
+      '<br><br>Serve la carpeta por HTTP (los datos se leen con fetch): ' +
+      '<code>python3 -m http.server 8080</code></div>';
+    console.error(err);
+  });
+</script>
+</body>
+</html>

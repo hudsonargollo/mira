@@ -1,0 +1,17 @@
+# Entradas del pipeline: los .geojson de geoBoundaries pesan ~39 MB y se vuelven a
+# descargar; lo que se publica son los JSON generados en data/.
+data/*.geojson
+
+# Scratch de investigación de marca y logs del servidor local
+_scratch_mainter.*
+_scratch/
+_server.log
+*.log
+
+# Evidencia de verificación (capturas headless)
+_shots/
+
+.DS_Store
+
+# Descarga de referencia del logo (la copia usada vive en assets/)
+data/logomainter.png

@@ -10,6 +10,13 @@ archivos estáticos por HTTP —incluido `mira.mainter.com.bo`—.
 > en pantalla con una nota visible. Al reemplazar el JSON por la tabla real de MIRA,
 > la nota desaparece sola.
 
+**Dónde está corriendo ahora.** La copia de prueba vive en
+`https://mira.clubemkt.digital/` — nginx en el VPS de ClubeMKT sirviendo `/var/www/mira`
+como archivo estático, con `server_name` exacto y `X-Robots-Tag: noindex`. La carpeta
+publicada es exactamente el contenido de este repo menos `tools/` y `docs/`:
+`index.html`, `src/`, `vendor/`, `data/*.json` y `assets/`. El destino final del cliente
+sigue siendo `mira.mainter.com.bo`.
+
 ---
 
 ## 1. Qué contiene la carpeta
